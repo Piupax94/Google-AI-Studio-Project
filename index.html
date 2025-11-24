@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PriceCalculator3D</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Space Grotesk', sans-serif;
+        background-color: #1c1917; /* Stone 900 base */
+        color: #e7e5e4; /* Stone 200 text */
+        
+        /* Multi-layered Tactical Background */
+        background-image: 
+          /* Vignette */
+          radial-gradient(circle at 50% 50%, transparent 20%, #0c0a09 100%),
+          /* Subtle Grid */
+          linear-gradient(rgba(101, 163, 13, 0.05) 1px, transparent 1px), 
+          linear-gradient(90deg, rgba(101, 163, 13, 0.05) 1px, transparent 1px),
+          /* Noise/Texture feel via repeating gradient */
+          repeating-linear-gradient(45deg, rgba(28, 25, 23, 0.5) 0, rgba(28, 25, 23, 0.5) 1px, transparent 0, transparent 50%);
+        
+        background-size: 100% 100%, 40px 40px, 40px 40px, 10px 10px;
+        background-attachment: fixed;
+      }
+
+      .glass-panel {
+        background: rgba(28, 25, 23, 0.65); /* Stone-900 with opacity */
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(132, 204, 22, 0.1); /* Lime border hint */
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.15);
+      }
+      
+      .glass-panel:hover {
+        border-color: rgba(132, 204, 22, 0.25);
+      }
+
+      .animate-scan {
+        animation: scan 2s linear infinite;
+      }
+      @keyframes scan {
+        0% { transform: translateY(-100%); }
+        100% { transform: translateY(100%); }
+      }
+      @keyframes radar-sweep {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      /* Custom Scrollbar for a tech feel */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #1c1917; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #44403c; 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #65a30d; 
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "recharts": "https://aistudiocdn.com/recharts@^3.5.0",
+    "@heroicons/react/": "https://aistudiocdn.com/@heroicons/react@^2.2.0/"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
